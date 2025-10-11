@@ -19,6 +19,7 @@ En resumen, esta tienda online te ofrece una experiencia cómoda y amigable para
 project/
 │   homePage.php
 │   README.md
+|   requirements.txt  
 │
 ├───admin
 │       admin.css
