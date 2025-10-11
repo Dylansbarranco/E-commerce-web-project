@@ -3,7 +3,7 @@ import mysql.connector
 
 # 1. Leer archivo CSV
 # Asegúrate de que la ruta del archivo sea correcta
-csv_file = "C:\\ecomerce_catalogo\\Formatcatalogo.csv"
+csv_file = "C:\\ecomerce_catalogo\\catalogo.csv"
 df = pd.read_csv(csv_file, encoding='latin1', sep=';')
 
 # 2. Mostrar para verificar
