@@ -4,7 +4,7 @@ session_start();
 
 
 if (!isset($_SESSION["userFname"])) {
-    header('Location:../pages/signinPage.php'); 
+    header('Location:../pages/profilePage.php'); 
     if (isset($_POST['email']) && isset($_POST['password'])){
     
 
@@ -20,11 +20,11 @@ if (!isset($_SESSION["userFname"])) {
         $query = 'SELECT * FROM clients WHERE Email= ? AND PasswordHash=?' ;
     
         $statement = $connect->prepare($query) ;
-        // if (!password_verify($password,$password)){
-        //     echo "<script>alert('incorrect password')</script>" ;
-        //     header('location:signinPage.php');
-        //     exit();
-        // }
+         if (!password_verify($password,$password)){
+            echo "<script>alert('incorrect password')</script>" ;
+              header('location:../pages/profilePage.php');
+             exit();
+         }
         $statement->execute([$email,$password]);
     
 

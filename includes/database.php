@@ -10,7 +10,7 @@ try {
 
     $connect = new PDO(
         "mysql:host=$host;
-        port=3307; 
+        port=3306; 
         dbname=$dbname",
         $username, 
         $password

@@ -57,5 +57,5 @@ $_SESSION['ds'] = $discounted ;
 $per = ($discounted / $before_discount)*100 ;
 $_SESSION['per'] = $per;
 $_SESSION['total'] = $subtotal ;
-} else echo "<h1>Cart Empty</h1>" ?>
+} else echo "<h1>Carrito vacío</h1>" ?>
 

@@ -3,33 +3,32 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SetUpSprint</title>
+        <title>Celuflah</title>
         <link rel="stylesheet" href="../assets/css/style.css">
         <link rel="stylesheet" href="../assets/css/style1.css">
-        <link rel="icon" href="../assets/images/SetUpSprint.svg" type="image/icon type">
-        
+        <style>
+            .left-image{
+                width: 50%;
+                height:100dvh;
+                background-image: url("../images/loginimg.png");
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+        </style>
     </head>
 <body>
-    
     <section style="display:flex;align-items:center;">
         <div class="left-image"></div>
         <div class="login-form">
-            <h1 class="big-text">Welcome Back !</h1>
-
-            <label>Email</label>
+            <h1 class="big-text">¡Bienvenido de nuevo!</h1>
             <form action="../config/login.php" method="POST">
+                <label>Correo electrónico</label>
                 <input type="email" placeholder="email" name="email" required>
-            
-                <label>Password</label>
-            
+                <label>Contraseña</label>
                 <input type="password" placeholder="password" name="password" required>
-            
-
-                <p>Don't have an account yet <span><a href="SignUpPage.php">Sign up</a></span></p>
-            
-                <input class="log-btn" type="submit" name="login" value="Login">
+                <p>¿No tienes cuenta? <span><a href="SignUpPage.php">Regístrate</a></span></p>
+                <input class="log-btn" type="submit" name="login" value="Iniciar sesión">
             </form>
-            
         </div>
     </section>
 </body>

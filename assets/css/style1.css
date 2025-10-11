@@ -1,8 +1,9 @@
 .left-image{
     width: 50%;
     height:100dvh;
-    background-image: url(../images/loginimg.png);
+    background-image: url("../images/loginimg.png");
     background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .big-text {

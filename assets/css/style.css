@@ -286,6 +286,8 @@ footer {
     margin-top: 10dvh;
 }
 
+
+
 .main-shop {
     display: flex;
     gap: 2%;
@@ -436,4 +438,131 @@ hr {
     border-radius: 10px;
     font-size: 13px;
     padding: 6px 10px;
+}
+
+/* Estilos para el formulario del foro */
+.container form {
+    max-width: 820px;
+    margin: 1.5rem auto 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.container label {
+    font-weight: 600;
+    color: #0f1724;
+}
+.container input[type="text"], .container input[type="email"], .container textarea {
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.12);
+    font-size: 1rem;
+    width: 100%;
+    box-shadow: none;
+}
+.container textarea { min-height: 160px; resize: vertical; }
+.container input[type="submit"], .container .filter-btn {
+    width: 220px;
+    padding: 0.9rem 1.2rem;
+    border-radius: 50px;
+    background: #000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-start;
+}
+.success, .error {
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    max-width: 820px;
+}
+.success { background: #ecfdf5; color: #065f46; border: 1px solid #bbf7d0; }
+.error { background: #fff1f2; color: #981b1b; border: 1px solid #fecaca; }
+
+/* Estilos del foro */
+.forum-section { padding-top: 3rem; padding-bottom: 4rem; }
+.forum-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    align-items: start;
+}
+.forum-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: rgba(2,6,23,0.08) 0px 6px 30px;
+}
+.forum-card h1 { margin-top: 0; font-size: 1.9rem; }
+.forum-card .lead { color: rgba(0,0,0,0.6); margin-bottom: 1rem; }
+.forum-aside .aside-card {
+    background: linear-gradient(180deg,#ffffff,#fbfbff);
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: rgba(2,6,23,0.04) 0px 4px 18px;
+}
+.form-row { display:flex; gap:1rem; }
+.form-row > div { flex: 1; }
+.forum-form input[type="text"], .forum-form input[type="email"], .forum-form textarea { width:100%; padding:0.85rem 1rem; border-radius:10px; border:1px solid rgba(0,0,0,0.08); }
+.forum-form label { font-weight:600; display:block; margin-bottom:0.35rem; }
+.small-muted { color: rgba(0,0,0,0.55); font-size:0.95rem; }
+
+/* Honeypot oculto */
+._honey { display:none !important; }
+
+@media (max-width: 900px) {
+    .forum-grid { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; }
+}
+
+@media (max-width:480px){
+    #wh-panel{ width: 92vw; right: 4vw; }
+}
+
+/* ensure widget sits slightly above bottom on small screens to avoid overlapping system UI */
+@media (max-width:420px){
+    #wh-widget{ bottom: 28px; right: 12px; }
+}
+
+/* Floating cart button */
+.floating-cart {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(180deg,#000,#222);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    text-decoration: none;
+}
+.floating-cart .cart-icon { font-size: 22px; }
+.floating-cart .cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: #ff3b30;
+    color: #fff;
+    border-radius: 12px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 480px) {
+    .floating-cart { right: 14px; bottom: 14px; width: 48px; height: 48px; }
+    .floating-cart .cart-icon { font-size: 18px; }
 }

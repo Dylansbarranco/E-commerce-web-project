@@ -3,10 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SetUpSprint</title>
+    <title>Celuflah</title>
         <link rel="stylesheet" href="../assets/css/style.css">
-        <link rel="stylesheet" href="../assets/css/style1.css">
-        <link rel="icon" href="../assets/images/SetUpSprint.svg" type="image/icon type">
+        <link rel="stylesheet" href="../assets/css/style1.css">>
     </head>
     <body>
         <!-- Header -->
@@ -33,7 +32,7 @@
             <div class="product-info">
                 <h1 class="pr-name"><?php echo $product['ProductName'] ?></h1>
                 <div class="rate">
-                    <img src="../assets/images/rating.svg" alt="" style="margin-right:30px;">
+                    <img src="../images/rating.svg" alt="" style="margin-right:30px;">
                     <div><?php echo $product['Rating']?></div>
                 </div>
 

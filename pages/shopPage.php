@@ -3,9 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SetUpSprint</title>
+    <title>Celuflah</title>
         <link rel="stylesheet" href="../assets/css/style.css">
-        <link rel="icon" href="../assets/images/SetUpSprint.svg" type="image/icon type">
         <script src="../assets/js/scripts.js"></script>
     </head>
     <body>
@@ -17,8 +16,8 @@
             <!-- Filter Products -->
             <div class="filters-card">
                 <div style="display:flex;justify-content:space-between;">
-                    <h2 class="fliter-text">Filters</h2>
-                    <img src="../assets/images/filter.svg">
+                    <h2 class="fliter-text">Filtros</h2>
+                    <img src="../images/filter.svg">
                 </div>
                 <hr>
                 <!-- applied filters -->
@@ -31,17 +30,17 @@
                     </form>
                 </div>
                 <!-- brand filter -->
-                <h2 class="fliter-text">Brands</h2>
+                <h2 class="fliter-text">Marcas</h2>
                 <hr>
                 <div class="filter-detail">
-                    <label class="main">Intel
+                    <label class="main">SAMSUNG
                         <input type="checkbox">
                         <span class="checkbox-container"></span>
                     </label>
                     
                 </div>
                 <!-- category filter -->
-                <h2 class="fliter-text">Categories</h2>
+                <h2 class="fliter-text">Categorías</h2>
                 <hr>
                 <div class="filter-detail">
                     <?php 
@@ -70,7 +69,7 @@
                 
                 <hr>
                 <form>
-                    <input class="filter-btn" value="Apply filters" type="submit">
+                    <input class="filter-btn" value="Aplicar filtros" type="submit">
                 </form>
 
             </div>
@@ -79,7 +78,7 @@
             <div class="shop-right">
                 <div class="shop-products-list">
                     <div>
-                        <h2 class="medium-title">Shop</h2>
+                        <h2 class="medium-title">Tienda</h2>
                     </div>
                     <ul>
                         <!-- loading products -->
@@ -98,8 +97,8 @@
                         if ($page>1) $page--;
 
                         echo"<a class='btn-p' href='shopPage.php?page=".$page."'>"; ?>
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:1dvw">
-                                <img src="../assets/images/left-arrow.svg"><div>Previous</div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:1dvw">
+                                <img src="../images/left-arrow.svg"><div>Anterior</div>
                             </div>
                         </a>
                     <!-- displaying page items -->
@@ -141,7 +140,7 @@
                     if ($page<$total_pages) $page++;
                     echo"<a class='btn-p' href='shopPage.php?page=".$page."'>"; ?>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:1dvw">
-                            <div>Next</div><img src="../assets/images/right-arrow.svg"> 
+                            <div>Siguiente</div><img src="../images/right-arrow.svg"> 
                         </div>  
                     </a>
                 </div>
