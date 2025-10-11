@@ -6,7 +6,7 @@ $username = 'root';
 $password = '';
 
 try {
-    // if mysql is running on port 3306 remove port="3307" 
+    // si MySQL está ejecutándose en el puerto 3307, elimina port="3306"
 
     $connect = new PDO(
         "mysql:host=$host;

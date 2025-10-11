@@ -115,7 +115,7 @@
     <table class="tbl3">
       <th colspan="2">Productos más vendidos</th>
       <tr>
-        <td>ASUS ROG Strix B550-F Gaming Motherboard</td>
+        <td>FUNDA SANSUNG A55</td>
         <td>70 ventas</td>
       </tr>
     </table>

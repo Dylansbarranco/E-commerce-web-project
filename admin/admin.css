@@ -1,15 +1,21 @@
+/* Estilos generales para el cuerpo */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
 }
 
+/* Fila de tabla personalizada */
 .tablrow {
   display: flex;
   align-items: center;
 }
+
+/* Columna de tabla personalizada */
 .tablecol {
   margin: 10px;
 }
+
+/* Barra de navegación */
 nav {
   background-color: #ffffff;
   border: #f1f1f1 solid 1px;
@@ -17,23 +23,26 @@ nav {
   display: flex;
 }
 
+/* Formulario de búsqueda */
 .search-form {
   position: relative;
-  width: 400px; /* Adjust as needed */
+  width: 400px; /* Ajustar según necesidad */
   display: flex;
   margin-left: 30px;
 }
 
+/* Input de búsqueda con icono */
 .search-input {
   width: 100%;
   background-image: url(./images/searchsearch.png);
   background-repeat: no-repeat;
-  background-position: 10px center; /* Adjust position to center the icon */
-  background-size: 20px; /* Adjust size of the icon */
+  background-position: 10px center; /* Centra el icono */
+  background-size: 20px; /* Tamaño del icono */
   padding: 10px 40px;
   border-radius: 40px;
 }
 
+/* Botón de enviar */
 .submit-btn {
   padding: 5px 10px;
   margin: 5px 10px;
@@ -44,15 +53,18 @@ nav {
   cursor: pointer;
 }
 
+/* Hover para el botón de enviar */
 .submit-btn:hover {
   background-color: #45a049;
 }
 
+/* Enlaces sin subrayado y color heredado */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Estadísticas */
 .stat {
   background-color: #def7ec;
   border-radius: 25px;
@@ -61,34 +73,45 @@ a {
   padding: 10px 45px;
   width: fit-content;
 }
+
+/* Contenedor de tabla */
 .ttbl4 {
   background-color: #ffffff;
   margin: 40px 25px 10px 25px;
   border-radius: 25px;
 }
 
+/* Título h3 */
 h3 {
   margin: 15px 30px 15px 35px;
 }
 
+/* Tabla principal */
 .tbl4 {
   border-collapse: collapse;
   width: 100%;
 }
 
+/* Celdas de la tabla principal */
 .tbl4 td {
   text-align: center;
   height: 30px;
 }
+
+/* Encabezados de la tabla principal */
 .tbl4 th {
   text-align: center;
   background-color: #caceca;
 }
+
+/* Título de la tabla principal */
 .tbl4 caption {
   text-align: left;
   font-weight: bold;
   font-size: 25px;
 }
+
+/* Contenido derecho */
 .rgtcontent2 {
   background-color: #f1f1f1;
   display: flex;
@@ -96,35 +119,42 @@ h3 {
   height: 1000px;
 }
 
+/* Tabla secundaria */
 .tbl3 {
   width: 50%;
   border-radius: 20px;
-
   background-color: #ffffff;
   margin: 35px 30px 30px 30px;
   padding: 20px;
   box-shadow: rgba(1, 1, 10, 0.2) 0px 10px 20px 0px;
 }
+
+/* Encabezado de la tabla secundaria */
 .tbl3 th {
   text-align: left;
   font-size: 25px;
 }
+
+/* Celdas y encabezados generales */
 .tbl3 td,
 th {
   padding: 15px 1px;
 }
 
+/* Tabla izquierda */
 .lfttable {
   float: left;
   margin: 40px;
 }
+
+/* Contenido derecho */
 .rgtcontent {
   background-color: #f1f1f1;
-
   display: flex;
   flex-direction: column;
 }
 
+/* Tabla de resumen */
 .tbl1 {
   margin: 10px 10px 10px 25px;
   display: flex;
@@ -132,6 +162,7 @@ th {
   align-items: center;
 }
 
+/* Columna principal */
 .col1 {
   padding: 20px;
   background-color: #ffffff;
@@ -142,45 +173,59 @@ th {
   border-radius: 20px;
   box-shadow: rgba(1, 1, 10, 0.2) 0px 10px 20px 0px;
 }
+
+/* Texto de la columna principal */
 .col1 p {
   color: #a3aed0;
   font-size: 20px;
   margin: 0;
 }
+
+/* Título de la columna principal */
 .col1 h1 {
   color: #2b3674;
   font-size: 20px;
   margin: 0;
 }
+
+/* Columna secundaria */
 .col2 {
   padding: 20px;
   background-color: #ffffff;
-
   width: 220px;
   height: 70px;
-
   align-items: center;
   border-radius: 20px;
   box-shadow: rgba(1, 1, 10, 0.2) 0px 10px 20px 0px;
 }
+
+/* Título de la columna secundaria */
 .col2 h3 {
   margin: 0;
   color: #a3aed0;
 }
+
+/* Encabezado de la columna secundaria */
 .col2 h1 {
   font-size: 20px;
   margin: 0;
   color: #2b3674;
 }
+
+/* Texto de la columna secundaria */
 .col2 p {
   margin: 0;
   color: #a3aed0;
   font-size: 15px;
 }
+
+/* Porcentaje */
 .perc {
   margin-top: 5px;
   display: flex;
 }
+
+/* Estilos para porcentajes */
 #a {
   font-size: 10px;
   color: #05cd99;
@@ -191,24 +236,31 @@ th {
   margin-left: 5px;
 }
 
+/* Tabla adicional */
 .tbl2 {
   margin: 5dvh;
-  
 }
 
+/* Encabezado */
 .head {
   margin: 40px;
 }
+
+/* Tabla izquierda con flex */
 .lfttable {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
+
+/* Fila de tabla personalizada */
 .tablrow {
   display: flex;
   text-align: center;
   flex-basis: 80px;
 }
+
+/* Columna de tabla personalizada */
 .tablcol {
   padding: 200px;
   text-align: center;

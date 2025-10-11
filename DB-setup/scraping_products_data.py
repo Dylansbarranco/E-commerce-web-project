@@ -2,7 +2,8 @@ import pandas as pd
 import mysql.connector
 
 # 1. Leer archivo CSV
-csv_file = "C:\\Upc25\\Formatopareabasededatos.csv"
+# Asegúrate de que la ruta del archivo sea correcta
+csv_file = "C:\\ecomerce_catalogo\\Formatcatalogo.csv"
 df = pd.read_csv(csv_file, encoding='latin1', sep=';')
 
 # 2. Mostrar para verificar
@@ -51,4 +52,4 @@ cnx.commit()
 cursor.close()
 cnx.close()
 
-print(f"\n✅ {count} productos cargados correctamente desde el CSV.")
+print(f"\n {count} productos cargados correctamente desde el CSV.")

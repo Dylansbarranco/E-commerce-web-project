@@ -11,16 +11,16 @@
 
     <?php include "../includes/header.php" ?>
 
-        <!-- SHOP -->
+        <!-- TIENDA -->
         <section class="container main-shop">
-            <!-- Filter Products -->
+            <!-- Filtrar productos -->
             <div class="filters-card">
                 <div style="display:flex;justify-content:space-between;">
                     <h2 class="fliter-text">Filtros</h2>
                     <img src="../images/filter.svg">
                 </div>
                 <hr>
-                <!-- applied filters -->
+                <!-- filtros aplicados -->
                 <div class="filter-detail">
                     <form action="" method="post">
                         <label class="main">CPU
@@ -29,7 +29,7 @@
                         </label>
                     </form>
                 </div>
-                <!-- brand filter -->
+                <!-- filtro de marca -->
                 <h2 class="fliter-text">Marcas</h2>
                 <hr>
                 <div class="filter-detail">
@@ -39,7 +39,7 @@
                     </label>
                     
                 </div>
-                <!-- category filter -->
+                <!-- filtro de categoría -->
                 <h2 class="fliter-text">Categorías</h2>
                 <hr>
                 <div class="filter-detail">
@@ -74,22 +74,22 @@
 
             </div>
 
-            <!-- Shop products -->
+            <!-- Productos de la tienda -->
             <div class="shop-right">
                 <div class="shop-products-list">
                     <div>
                         <h2 class="medium-title">Tienda</h2>
                     </div>
                     <ul>
-                        <!-- loading products -->
+                        <!-- cargando productos -->
                         <?php include "../loaders/shopProductLoader.php"; ?>
                     </ul>
                 </div>
                 <hr style="width: 90%;">
 
-                <!-- Pages footer -->
+                <!-- Pie de página de las páginas -->
                 <div class="page-footer">
-                    <!-- previous button -->
+                    <!-- botón anterior -->
                     <?php  
                         if (isset($_GET["page"])) {
                                 $page = $_GET['page'];
@@ -101,7 +101,7 @@
                                 <img src="../images/left-arrow.svg"><div>Anterior</div>
                             </div>
                         </a>
-                    <!-- displaying page items -->
+                    <!-- mostrando elementos de página -->
                     <?php
                         $prod_per_page = 16 ;
                         $sql = "SELECT COUNT(ProductID) AS total FROM product";
@@ -117,22 +117,25 @@
                             } else $page=1;
                             if ($total_pages > 10) {
                                 for ($i = 1; $i <= $total_pages; $i++) {
+                                    // mostrar primeras 3, últimas 3 y las cercanas a la página actual
                                     if ($i <= 3 || $i > $total_pages - 3 ||($i >= $page-1 && $i <= $page + 1 && $page >= 4 && $page <= $total_pages - 3)) {
                                         echo "<a href='shopPage.php?page=" . $i . "'>";
                                         echo "<div" . (($i == $page) ? " class='curPage'" : " class='nrml-page'") . ">" . $i . "</div>";
                                         echo "</a> ";
                                     } else if ($i == 4 || $i == $total_pages - 3) {
+                                        // puntos suspensivos para páginas omitidas
                                         echo "<span>...</span>";
                                     }
                                 }
                             }else {
+                                // mostrar todas las páginas si son menos de 10
                                 for ($i=1;$i<=$total_pages;$i++){
                                     echo "<div class='page-item'>".$i."</div>" ;
                                 } 
                             }
                             ?>
                         </div>
-                    <!-- Next button -->
+                    <!-- botón siguiente -->
                     <?php  
                     if (isset($_GET["page"])) {
                             $page = $_GET['page'];

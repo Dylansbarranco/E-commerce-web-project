@@ -70,7 +70,7 @@
             <hr>
             <div>
                 <h2 class="medium-text">Información personal</h2>
-                <!-- Users's Personal information  --------------->
+                <!-- Información personal del usuario --------------->
                 <div class="personal-info">
                     <div class="info">
                         <h4>Nombre :</h4>
@@ -95,7 +95,7 @@
             </div>
             <!-- ---------------------------------------------------------------------------- -->
             
-            <!-- Table displaying all the past purshases of the user -->
+            <!-- Tabla que muestra todas las compras anteriores del usuario -->
             <div class="past-purshase">
                 <h2 class="medium-text">Pedidos anteriores:</h2>
                 <table width="100%">

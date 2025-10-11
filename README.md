@@ -1,91 +1,78 @@
-# Sitio Web de E-commerce: Celuflah 🚀
+## Instructivo: Cómo ejecutar el proyecto paso a paso 📝
+Asegúrate de que tu PC cumpla con los siguientes requisitos antes de iniciar:
 
-Este proyecto es una tienda en línea desarrollada con **HTML, CSS, JavaScript, PHP y MySQL**. Es una plataforma pensada para usuarios interesados en armar su propio PC, ofreciendo una gran variedad de componentes para la venta. Aquí encontrarás procesadores, tarjetas gráficas, placas madre, RAM, dispositivos de almacenamiento, fuentes de poder y periféricos.
+### Requisitos previos
 
-## Características principales 🛒
+- **Sistema operativo:** Windows 10/11, macOS, o Linux.
+- **RAM:** Mínimo 4GB recomendados.
+- **Python:** Versión 3.8 o superior instalada.  
+   Descárgalo desde [python.org](https://www.python.org/downloads/).
+- **XAMPP:** Instalado y funcionando.  
+   Descárgalo desde [apachefriends.org](https://www.apachefriends.org/download.html).
+- **Navegador web:** Chrome, Firefox, Edge, etc.
+- **Git:** (Opcional) Para clonar el repositorio.  
+   Descárgalo desde [git-scm.com](https://git-scm.com/downloads).
 
-- **Autenticación de usuarios:** Regístrate, inicia sesión y cierra sesión de forma segura para acceder a todas las funciones y realizar compras.
-- **Listado de productos:** Explora una amplia gama de componentes de PC, organizados por tipo y marca. ¡Busca y encuentra fácilmente lo que necesitas!
-- **Carrito de compras:** Añade productos al carrito, revisa tus artículos y finaliza tu compra cuando estés listo.
-- **Proceso de pago seguro:** Revisa tu pedido, ingresa datos de envío y pago, y realiza tu compra de manera protegida.
-- **Perfil de usuario:** Accede a tu historial de pedidos, actualiza tu información y gestiona tus preferencias desde tu perfil.
+### 1. Instala XAMPP
 
-En resumen, esta tienda online te ofrece una experiencia cómoda y amigable para comprar accesorios y componentes de teléfonos celulares, navegar, elegir y adquirir productos de manera eficiente.
+- Descarga e instala XAMPP según tu sistema operativo.
+- Abre el panel de control de XAMPP.
 
+### 2. Instala Python y dependencias
 
-## Estructura del Proyecto 📁
-
-```
-project/
-│   homePage.php
-│   README.md
-|   requirements.txt  
-│
-├───admin
-│       admin.css
-│       adminDashboard.php
-│       adminOrders.php
-│
-├───assets
-│   ├───css
-│   │       style.css
-│   │       style1.css
-|   |
-│   │
-│   └───js
-|───images/
-|
-├───config
-│       cartManagement.php
-|       deleteCartlem.php
-|       forumSubmit.php
-│       login.php
-│       logout.php
-│       orderManagement.php
-│       signup.php
-│
-├───DB-setup
-│       scraping_products_data.py
-│       setupsprint_ecommerce_website.sql
-│
-├───includes
-│       database.php
-│       footer.php
-│       header.php
-│
-├───loaders
-│       cartItemsLoader.php
-│       profilePastOrdersLoader.php
-│       shopProductLoader.php
-│
-└───pages
-        brandsPage.php
-        cartPage.php
-        checkoutPage.php
-        forum.php
-        orderConfirmedPage.php
-        productDetailPage.php
-        profilePage.php
-        shopPage.php
-        signinPage.php
-        SignUpPage.php
-```
-
-## Instalación del Proyecto ⚙️
-
-1. Si tienes **XAMPP** instalado, clona este repositorio en la carpeta “htdocs” de tu instalación (por ejemplo, `C:\xampp\htdocs` en Windows). Si no lo tienes, descárgalo [aquí](https://www.apachefriends.org/download.html).
+- Instala Python si no lo tienes.
+- Abre una terminal y navega a la carpeta raíz del proyecto.
+- Instala todas las dependencias usando el archivo `requirements.txt`:
+   ```bash
+   pip install -r requirements.txt
    ```
+   Esto instalará automáticamente todos los paquetes necesarios para el proyecto.
+
+### 3. Clona o copia el repositorio
+
+- Copia el proyecto en la carpeta `htdocs` de XAMPP.  
+   Ejemplo en Windows:
    ```
-2. Inicia **Apache** y **MySQL** desde el panel de XAMPP:
+   C:\xampp\htdocs\E-commerce-web-project
+   ```
 
-   - Si MySQL corre en otro puerto, cambia el número de puerto en `includes/database.php` y `DB-setup/scraping_products_data.py`.
+### 4. Inicia los servicios
 
-3. Configura la base de datos:
-   - Abre ["http://localhost/phpmyadmin"](http://localhost/phpmyadmin/) y crea una base de datos llamada **setupsprint_ecommerce_website**.
-      - Ejecuta las consultas SQL que están en la carpeta **DB-setup** para crear las tablas necesarias.
-      - Para cargar los datos de productos, asegúrate de tener el archivo **catalogo.csv** en la ruta `c/ecomerce_documentos/catalogo.csv`. 
-      - Ejecuta el script Python (**scraping_products_data.py**) que extrae los datos desde ese archivo CSV y los inserta en la base de datos.
+- Desde el panel de XAMPP, inicia **Apache** y **MySQL**.
+- Si MySQL usa un puerto diferente al predeterminado, actualiza el número de puerto en:
+   - `includes/database.php`
+   - `DB-setup/scraping_products_data.py`
 
-4. Abre el proyecto en tu navegador: ["http://localhost/homePage.php"](http://localhost/E-commerce-web-project/homePage.php)
+### 5. Configura la base de datos
+
+- Abre [phpMyAdmin](http://localhost/phpmyadmin/) en tu navegador.
+- Crea una base de datos llamada:
+   ```
+   setupsprint_ecommerce_website
+   ```
+- Importa las tablas ejecutando las consultas SQL del archivo:
+   ```
+   DB-setup/setupsprint_ecommerce_website.sql
+   ```
+- Para cargar los productos:
+   - Coloca el archivo `catalogo.csv` en la ruta:
+      ```
+      c/ecomerce_catalogo/catalogo.csv
+      ```
+   - Ejecuta el script Python:
+      ```bash
+      python DB-setup/scraping_products_data.py
+      ```
+      Este script extraerá los datos del CSV y los insertará en la base de datos.
+
+### 6. Accede al sitio web
+
+- Abre tu navegador y visita:
+   ```
+   http://localhost/E-commerce-web-project/homePage.php
+   ```
+- ¡Listo! Ya puedes explorar y probar todas las funcionalidades del sitio.
 
 ***
+
+Si tienes dudas o problemas, revisa la configuración de XAMPP, los permisos de archivos, la instalación de Python y la conexión a la base de datos.
