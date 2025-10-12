@@ -195,5 +195,3 @@ sequenceDiagram
     S-->>B: JSON { success: true, cartCount: N }
     B-->>U: Actualiza contador UI y muestra feedback
 ```
-
-Si quieres, puedo generar PNG/SVG exportables de estos diagramas o preparar versiones simplificadas para diapositivas.
