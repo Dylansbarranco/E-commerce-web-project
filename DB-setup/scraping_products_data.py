@@ -20,6 +20,22 @@ df = pd.read_csv(csv_file, encoding='latin1', sep=';')
 print("\nVista previa del CSV:")
 print(df.head())
 
+#  Función para limpiar precios y valores numéricos
+def clean_float(value):
+    try:
+        # Convierte a string y elimina $, comas y espacios
+        value = str(value).replace('$', '').replace(',', '').strip()
+        # Si está vacío, devuelve 0.0
+        return float(value) if value else 0.0
+    except ValueError:
+        return 0.0
+
+def clean_int(value):
+    try:
+        return int(float(str(value).replace(',', '').strip()))
+    except ValueError:
+        return 0
+
 # 5. Conexión a la base de datos MySQL
 cnx = mysql.connector.connect(
     host="localhost",
@@ -42,24 +58,28 @@ VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
 count = 0
 for _, row in df.iterrows():
     values = (
-        row['ProductName'],
-        row['Description'],
-        row['Category'],
-        int(row['SupplierID']),
-        float(row['OldPrice']),
-        float(row['SpecialPrice']),
-        int(row['QuantityInStock']),
-        str(row['DateAdded']),
-        str(row['Discount']),
-        row['ImageURL'],
-        float(row['Rating']),
-        row['Status']
+        row.get('ProductName', ''),
+        row.get('Description', ''),
+        row.get('Category', ''),
+        clean_int(row.get('SupplierID', 0)),
+        clean_float(row.get('OldPrice', 0)),
+        clean_float(row.get('SpecialPrice', 0)),
+        clean_int(row.get('QuantityInStock', 0)),
+        str(row.get('DateAdded', '')),
+        str(row.get('Discount', '')),
+        row.get('ImageURL', ''),
+        clean_float(row.get('Rating', 0)),
+        row.get('Status', '')
     )
-    cursor.execute(insert_query, values)
-    count += 1
+    try:
+        cursor.execute(insert_query, values)
+        count += 1
+    except Exception as e:
+        print(f" Error insertando fila {count+1}: {e}")
+        continue
 
 cnx.commit()
 cursor.close()
 cnx.close()
 
-print(f"\n{count} productos cargados correctamente desde el CSV.")
+print(f"\n {count} productos cargados correctamente desde el CSV.")

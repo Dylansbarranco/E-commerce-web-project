@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Celuflah</title>
         <link rel="stylesheet" href="../assets/css/style.css">
-        <link rel="stylesheet" href="../assets/css/style1.css">>
+        <link rel="stylesheet" href="../assets/css/style1.css">
     </head>
     <body>
         <!-- Header -->
@@ -26,8 +26,20 @@
                     $product = $stm->fetch(PDO::FETCH_ASSOC);
                 }
             ?>
+            <?php
+                // Cree una fuente de imagen segura: acepte URL completas o rutas absolutas; de lo contrario, asuma que el archivo está en ../images/
+                $imgSrc = 'https://previews.123rf.com/images/pavelstasevich/pavelstasevich1811/pavelstasevich181101028/112815904-no-image-available-icon-flat-vector-illustration.jpg';
+                if (!empty($product['ImageURL'])) {
+                    $url = $product['ImageURL'];
+                    if (filter_var($url, FILTER_VALIDATE_URL) || strpos($url, '/') === 0) {
+                        $imgSrc = $url;
+                    } else {
+                        $imgSrc = '../images/' . ltrim($url, '/');
+                    }
+                }
+            ?>
             <div class="product-detail-img">
-                <img src="<?php echo $product['ImageURL'] ?>" alt="">
+                <img src="<?php echo htmlspecialchars($imgSrc, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($product['ProductName'] ?? 'Product image', ENT_QUOTES, 'UTF-8'); ?>">
             </div>
             <div class="product-info">
                 <h1 class="pr-name"><?php echo $product['ProductName'] ?></h1>
@@ -40,12 +52,12 @@
                     <?php
                     if ($product['SpecialPrice']!=0){
                             echo "<div style='display:flex'>";
-                            echo"<div class='price-d'>".$product["SpecialPrice"]." DT</div>";
-                            echo "<div class='price-bd'>".$product['OldPrice']." DT</div>";
-                            echo"<div class='discount'><p>".$product['Discount']." DT</p></div>" ;
+                            echo"<div class='price-d'>".$product["SpecialPrice"]." COP</div>";
+                            echo "<div class='price-bd'>".$product['OldPrice']." COP</div>";
+                            echo"<div class='discount'><p>".$product['Discount']." COP</p></div>" ;
                             echo "</div>";
-                        } else echo "<div class='price-d'>".$product['OldPrice']." DT</div>";
-                    
+                        } else echo "<div class='price-d'>".$product['OldPrice']." COP</div>";
+
                     ?>
                 </div>
                 

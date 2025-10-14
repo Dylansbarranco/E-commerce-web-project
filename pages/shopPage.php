@@ -23,7 +23,7 @@
                 <!-- filtros aplicados -->
                 <div class="filter-detail">
                     <form action="" method="post">
-                        <label class="main">CPU
+                        <label class="main">TELEFONO
                             <input type="checkbox" checked>
                             <span class="checkbox-container"></span>
                         </label>

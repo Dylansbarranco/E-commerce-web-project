@@ -45,7 +45,7 @@ if (isset($_SESSION['cart']) && !empty($_SESSION['cart'])){
             
             <form method="post" action="../config/deleteCartItem.php">
                 <input type='hidden' name='productID' value="<?php echo $ID ?>">
-                <input type='image' src='../assets/images/trash.svg' alt='Delete' width="30px" height="30px" style="border:none;cursor:pointer;margin-right:20px;">
+                <input type='image' src='../images/trash.svg' alt='Delete' width="30px" height="30px" style="border:none;cursor:pointer;margin-right:20px;">
                 
             </form>
             
